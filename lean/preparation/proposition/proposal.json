@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If $c=1$ and at least one of $a,b$ equals $1$, then $E_{a,b,c}(q)$ has strictly positive integer coefficients.",
+      "id": "even-positive-side",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-071f51b6988a156722ab869eda044f84caf02396",
+  "reading": {
+    "en": {
+      "contribution": "Verify the full formula or coefficient assertion supplied by the authors for this signed family.",
+      "credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+      "motivation": "The source compares formal power series for tripods after changing signs in their denominators.",
+      "statement": "For $c=1$ and at least one of $a,b$ equal to one, every coefficient of $E_{a,b,c}(q)$ is strictly positive.",
+      "title": "Strict positivity for the even-center series with a positive branch and tower"
+    },
+    "zh": {
+      "contribution": "形式核验作者给出的带符号级数恒等式或系数断言。",
+      "credit": "本命题由 George E. Andrews 与 Mohamed El Bachraoui 提出。",
+      "motivation": "原文比较改变分母符号后的三叉分拆形式级数。",
+      "statement": "若 $c=1$ 且 $a,b$ 中至少一个为一，$E_{a,b,c}(q)$ 的每一项系数均严格为正。",
+      "title": "一条分支和塔为正号时偶中心级数的严格正性"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A0A-TripodEvenOnePositiveSide",
+  "review_scope": {
+    "boundary_cases": "The one-index expansion is coefficientwise nonnegative and the term with index zero is strictly positive in every degree because its denominator contains the factor of degree one.",
+    "correspondence": {
+      "conclusion": "For $c=1$ and at least one of $a,b$ equal to one, every coefficient of $E_{a,b,c}(q)$ is strictly positive.",
+      "correspondence": "The one-index expansion is coefficientwise nonnegative and the term with index zero is strictly positive in every degree because its denominator contains the factor of degree one.",
+      "definitions": "Use formal series over the integers, with $(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j)$ and the coefficientwise infinite version. All signs are in $\\{1,-1\\}$. The ordinary family is $F_{a,b,c}=\\sum_{m,n\\ge0}q^{m+n}/((aq;q)_m(bq;q)_n(cq^{m+n+1};q)_\\infty)$. The even and mixed families are obtained by replacing the denominator in this expression by $(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty$ and the numerator by $q^{2m+2n}$ and $q^{m+2n}$, respectively.",
+      "hypotheses": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+      "reviewer": "site-review-oM7-2cDGyZHSL2B13uiUjV__bQXHk7t-aGIs6nTb-H0",
+      "scope": "All quantifiers in the source passage are preserved, including lower bounds on degrees and parity restrictions.",
+      "source_statement": "For $c=1$ and at least one of $a,b$ equal to one, every coefficient of $E_{a,b,c}(q)$ is strictly positive."
+    },
+    "dependencies": "The target imports Mathlib's integer formal power series. All infinite source expressions are read at each coefficient degree by a finite sum and product.",
+    "domains": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+    "nonvacuity": "The constant coefficient of each of the three signed families is one. The stated finite computations reproduce the first eight coefficients.",
+    "preparer": "site-publication-071f51b6988a156722ab869eda044f84caf02396",
+    "reviewer": "site-review-oM7-2cDGyZHSL2B13uiUjV__bQXHk7t-aGIs6nTb-H0",
+    "source_sha256": "0c419606c2e0ebb5562af899fd9a07d28021c7eb88bd63437e85172b1823f772",
+    "target_digest": "9632bbe0ff417a0dae9e36461ee4ff51494a332e5dbb1184ae2878ddeacb345c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 9, Theorem 3.4, strict positivity",
+    "path": "README.md",
+    "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+    "revision": "071f51b6988a156722ab869eda044f84caf02396",
+    "sha256": "0c419606c2e0ebb5562af899fd9a07d28021c7eb88bd63437e85172b1823f772"
+  },
+  "source_digest": "0c419606c2e0ebb5562af899fd9a07d28021c7eb88bd63437e85172b1823f772",
+  "sources": {
+    "README.md": {
+      "sha256": "0c419606c2e0ebb5562af899fd9a07d28021c7eb88bd63437e85172b1823f772"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- In degree t the inverse of 1 - sign * X^step contributes sign^(t/step)\nexactly when step divides t. All steps used below are positive. -/\nnoncomputable def tripodGeometric (sign : ℤ) (step : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if step ∣ t then sign ^ (t / step) else 0\n\n/-- Truncate the formal series past the requested degree. base is the\nside-factor spacing; leftWeight and rightWeight govern the leading monomial. -/\nnoncomputable def tripodTrunc (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : PowerSeries ℤ :=\n  ∑ m ∈ Finset.range (degree + 1), ∑ n ∈ Finset.range (degree + 1),\n    (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * m + rightWeight * n) *\n    (∏ j ∈ Finset.range m, tripodGeometric a (base * (j + 1))) *\n    (∏ j ∈ Finset.range n, tripodGeometric b (base * (j + 1))) *\n    (∏ j ∈ Finset.range (degree + 1), tripodGeometric c (base * (m + n + j) + 1))\n\nnoncomputable def tripodCoeff (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree (tripodTrunc base leftWeight rightWeight a b c degree)\n\nnoncomputable def tripodWeightedCoeff (base leftWeight rightWeight productStep : ℕ)\n    (a b c : ℤ) (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree\n    ((∏ j ∈ Finset.range (degree + 1),\n      (1 - (PowerSeries.X : PowerSeries ℤ) ^ (productStep * (j + 1)))) *\n      tripodTrunc base leftWeight rightWeight a b c degree)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℤ), (a = 1 ∨ a = -1) → (b = 1 ∨ b = -1) →\n    (a = 1 ∨ b = 1) → ∀ n : ℕ, 0 < tripodCoeff 2 2 2 a b 1 n\n",
+    "state": "preparing",
+    "target_digest": "9632bbe0ff417a0dae9e36461ee4ff51494a332e5dbb1184ae2878ddeacb345c"
+  },
+  "target_id": "proposition"
+}

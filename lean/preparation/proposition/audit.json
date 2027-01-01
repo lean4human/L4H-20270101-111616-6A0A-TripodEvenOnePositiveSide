@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero term of the outer sum contains the reciprocal of one minus the variable, giving a strictly positive contribution at every degree.",
+      "clause": "even-positive-side",
+      "conclusion": "Each coefficient of the even-center series is strictly positive.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "The defining double sum is locally finite. Geometric expansion and the cited product rearrangements use units with constant term one.",
+      "hypotheses": "The fixed sign choices and any stated positive branch or tower condition apply to the coefficientwise formal integer series.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Every degree with positive tower and at least one positive even-center side sign.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The stated coefficient comparison keeps the source's full degree range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "deac517b118c073af652da7135de87d7fc54989b4980afa03af16d4bff351f87",
+  "repository": "lean4human/L4H-20270101-111616-6A0A-TripodEvenOnePositiveSide",
+  "reviewer_operation": "site-review-oM7-2cDGyZHSL2B13uiUjV__bQXHk7t-aGIs6nTb-H0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns every degree with positive tower and at least one positive even-center side sign. Each coefficient of the even-center series is strictly positive. The zero term of the outer sum contains the reciprocal of one minus the variable, giving a strictly positive contribution at every degree. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "0c419606c2e0ebb5562af899fd9a07d28021c7eb88bd63437e85172b1823f772",
+  "target_id": "proposition"
+}
